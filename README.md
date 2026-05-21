@@ -6,7 +6,7 @@ An implementation of the Karp-Sipser parallel matching heuristic for sparse bipa
 
 ## Problem
 
-Maximum Cardinality Matching (MCM) asks for the largest set of vertex-disjoint edges in a graph. For bipartite graphs, the sequential Hopcroft-Karp algorithm solves this in O(E√V), but at scale this becomes a bottleneck. Parallel MCM is fundamentally harder than other graph problems — edges cannot be matched concurrently without risking conflicts — making synchronization and work distribution the central design challenges.
+Maximum Cardinality Matching (MCM) asks for the largest set of vertex-disjoint edges in a graph. For bipartite graphs, the sequential Hopcroft-Karp algorithm solves this in O(E√V), but at scale this becomes a bottleneck. Parallel MCM is fundamentally harder than other graph problems edges cannot be matched concurrently without risking conflicts; making synchronization and work distribution the central design challenges.
 
 ---
 
@@ -14,8 +14,8 @@ Maximum Cardinality Matching (MCM) asks for the largest set of vertex-disjoint e
 
 Both implementations use the **Karp-Sipser heuristic**, which proceeds in barrier-synchronized supersteps:
 
-1. **Singleton-priority phase** — vertices of degree 1 are matched first. This is provably safe: every maximum matching includes these edges, so singleton matches are conflict-free and can be executed in parallel without coordination.
-2. **Greedy fallback** — when no singletons remain, each process greedily matches any available edge from its local partition.
+1. **Singleton-priority phase**: vertices of degree 1 are matched first. This is provably safe: every maximum matching includes these edges, so singleton matches are conflict-free and can be executed in parallel without coordination.
+2. **Greedy fallback**: when no singletons remain, each process greedily matches any available edge from its local partition.
 
 The algorithm terminates when all vertices are matched or no further progress is possible within the superstep budget.
 
@@ -33,7 +33,7 @@ while unmatched vertices exist and step < MAX_SUPERSTEPS:
 
 ## Implementations
 
-### MPI &mdash; `src/mpi/`
+### MPI; `src/mpi/`
 
 Targets distributed-memory clusters. The vertex set U is partitioned row-wise across **16 processes**; each process owns and generates edges only for its local block using a per-process seed. After each superstep, `MPI_Allreduce` synchronizes the global match state across all processes.
 
@@ -42,7 +42,7 @@ mpicc -O3 -Wall karp_sipser_mpi.c -o karp_sipser_mpi
 mpirun -np 16 ./karp_sipser_mpi
 ```
 
-### BSP &mdash; `src/bsp/`
+### BSP; `src/bsp/`
 
 Targets shared-memory multicore machines using the MulticoreBSP library (`bsp.h`). Extends the MPI approach with **dynamic work stealing**: processors with exhausted local partitions pull work from overloaded peers before the next `bsp_sync()`, reducing idle time under uneven degree distributions.
 
@@ -70,7 +70,7 @@ Raw output in [`results/mpi_output.txt`](results/mpi_output.txt).
 
 **Matching quality.** The algorithm consistently matches ~49.9% of the theoretical maximum (1,000 pairs). At this sparsity level, many vertices have no available edge partner, so this reflects the graph structure rather than algorithmic shortfall.
 
-**Communication dominance.** 86–91% of total runtime is `MPI_Allreduce` synchronization. With 2,000 match slots being reduced globally each superstep, communication overhead outpaces compute time at this graph size — a strong signal that a sparse-update protocol (only broadcasting changed entries) would substantially improve scalability.
+**Communication dominance.** 86–91% of total runtime is `MPI_Allreduce` synchronization. With 2,000 match slots being reduced globally each superstep, communication overhead outpaces compute time at this graph size; a strong signal that a sparse-update protocol (only broadcasting changed entries) would substantially improve scalability.
 
 **Warmup effect.** Graph 1 runs ~3× slower than subsequent graphs (0.044s vs 0.015s), attributable to MPI library initialization and first-touch memory allocation; all subsequent graphs converge to a stable ~15ms.
 
