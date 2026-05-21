@@ -1,0 +1,30 @@
+Graph 1:
+  Set U = 1000, Set V = 1000
+  Total Matches: 500
+  Total Time: 0.0439 sec
+  Communication Overhead: 0.0378 sec
+
+Graph 2:
+  Set U = 1000, Set V = 1000
+  Total Matches: 501
+  Total Time: 0.0150 sec
+  Communication Overhead: 0.0136 sec
+
+Graph 3:
+  Set U = 1000, Set V = 1000
+  Total Matches: 487
+  Total Time: 0.0150 sec
+  Communication Overhead: 0.0137 sec
+
+Graph 4:
+  Set U = 1000, Set V = 1000
+  Total Matches: 512
+  Total Time: 0.0150 sec
+  Communication Overhead: 0.0136 sec
+
+Graph 5:
+  Set U = 1000, Set V = 1000
+  Total Matches: 493
+  Total Time: 0.0150 sec
+  Communication Overhead: 0.0137 sec
+

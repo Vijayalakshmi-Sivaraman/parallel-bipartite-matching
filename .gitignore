@@ -1,0 +1,43 @@
+# Compiled binaries
+hw3
+hw4
+hw5
+code
+matching
+parallel
+sequential
+executable
+karp_sipser_mpi
+karp_sipser_bsp
+*.o
+*.out
+a.out
+
+# Large generated output / result files
+result.txt
+output.txt
+output_*.txt
+tmp.txt
+typescript
+
+# Editor artifacts
+*.swp
+*.swo
+*~
+
+# Pre-restructure directories (kept locally, not committed)
+homework3/
+homework4/
+homework5/
+project/
+project2/
+mcm/
+pc/
+ondemand/
+
+# Claude configuration
+.claude/
+
+# OS
+.DS_Store
+Thumbs.db
